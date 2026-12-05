@@ -165,7 +165,8 @@ add_action( 'edited_custom_cat', 'save_terms' );
 
 // 作品管理画面で作品を日付順に並べる
 function set_post_types_admin_order( $wp_query ) {
-  if (is_admin() && $wp_query->is_main_query() && !$wp_query->get('orderby')) {
+  global $pagenow;
+  if (is_admin() && $pagenow === 'edit.php' && $wp_query->is_main_query() && empty($_GET['orderby'])) {
     $post_type = $wp_query->get('post_type');
     if ( $post_type == 'works' ) {
       $wp_query->set('orderby', 'date');
